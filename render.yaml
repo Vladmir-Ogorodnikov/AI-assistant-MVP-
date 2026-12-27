@@ -1,0 +1,26 @@
+# Render Blueprint: один бесплатный Web Service = сайт + виджет + backend AI-ассистента.
+# Создаётся через New -> Blueprint в панели Render, либо те же поля вносятся вручную (см. DEPLOY.md).
+services:
+  - type: web
+    name: ai-assistant-mvp
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Ключ DeepSeek добавляется руками в панели Render (Environment -> Add from .env не нужен).
+      # sync: false = Render спросит значение при создании и НЕ хранит его в git.
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: ADMIN_TOKEN
+        generateValue: true
+      # Для демо виджет работает с того же домена, CORS не критичен.
+      # Перед пилотом у реального клуба заменить на его домен(ы) через запятую.
+      - key: ALLOWED_ORIGINS
+        value: "*"

@@ -1,0 +1,2 @@
+# Только для Telegram-бота (MVP, подключим позже): pip install -r requirements-bot.txt
+aiogram>=3.13

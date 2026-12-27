@@ -1,0 +1,11 @@
+# Секреты никогда не попадают в репозиторий
+.env
+.env.local
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
