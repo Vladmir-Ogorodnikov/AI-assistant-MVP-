@@ -9,12 +9,14 @@ from collections import defaultdict
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import ADMIN_TOKEN, ALLOWED_ORIGINS, DEMO_PATH, LLM_API_KEY, TENANTS, WIDGET_PATH
 from .chat_service import STORE, handle_message
 
 app = FastAPI(title="AI-администратор фитнес-клуба — MVP core", version="0.1.0")
+app.mount("/assets", StaticFiles(directory=DEMO_PATH.parent / "assets"), name="assets")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -83,17 +85,21 @@ def demo():
 def privacy_demo():
     """Демо-страница политики (абстрактные данные). Перед пилотом заменить реальной политикой клуба."""
     return """<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Политика обработки персональных данных (демо)</title>
-<body style="font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6">
-<h1>Политика обработки персональных данных — демо</h1>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/club.css">
+<body><main class="wrap block policy">
+<a class="brand" href="/"><img src="/assets/mark.svg" alt="">Форма</a>
+<h1>Политика обработки персональных данных</h1>
 <p>Это демонстрационная версия для MVP. Клуб «ФОРМА» и все данные на сайте вымышлены.</p>
 <p>Нажимая «Отправить заявку», посетитель передаёт имя и номер телефона исключительно для связи
 по заявке на пробное занятие. Данные не передаются третьим лицам в рекламных целях, хранятся
 ограниченное время и удаляются по запросу владельца данных.</p>
 <p>Перед коммерческим запуском текст заменяется утверждённой политикой оператора персональных
 данных конкретного клуба с учётом требований применимого законодательства.</p>
-<p><a href="/">← Вернуться на сайт</a></p>
-</body></html>"""
+<p><a class="text-btn" href="/">← Вернуться на сайт</a></p>
+</main></body></html>"""
 
 
 @app.get("/api/public/config")

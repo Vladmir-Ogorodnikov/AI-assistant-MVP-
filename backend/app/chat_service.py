@@ -120,7 +120,7 @@ async def handle_message(tenant_slug: str, message: str, session_id: str | None 
     if any(w in low for w in LEAD_WORDS):
         session["awaiting_phone"] = True
         result.update(intent="lead_request",
-                      reply="Замечательно! Оставьте, пожалуйста, номер телефона — администратор перезвонит и подтвердит удобное время пробного занятия. Можно также оставить заявку кнопкой ниже, если она появилась.")
+                      reply="Оставьте номер телефона. Администратор свяжется с вами, чтобы согласовать время пробного занятия.")
         session["messages"].append({"role": "assistant", "text": result["reply"]})
         return result
 

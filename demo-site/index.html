@@ -1,126 +1,146 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ФОРМА — фитнес-клуб (демо-сайт MVP AI-администратора)</title>
-<meta name="description" content="Демо-сайт фитнес-клуба для показа AI-администратора: плашка чата отвечает по тарифам и услугам 24/7 и собирает заявки на пробное занятие.">
-<style>
-  :root{--green:#16a34a;--dark:#0f172a;--muted:#64748b;--line:#e5e7eb}
-  *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;color:var(--dark);background:#f8fafc;line-height:1.55}
-  a{color:var(--green)}
-  .topbar{background:var(--dark);color:#fff;padding:10px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-  .topbar .ai{background:var(--green);padding:2px 10px;border-radius:999px;font-weight:700}
-  header.hero{padding:64px 20px 52px;text-align:center;background:linear-gradient(180deg,#dcfce7,#f0fdf4)}
-  .hero h1{margin:0 0 8px;font-size:clamp(38px,7vw,64px);letter-spacing:.02em}
-  .hero p.lead{margin:0 auto;max-width:680px;color:#334155;font-size:18px}
-  .cta-row{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{border:none;cursor:pointer;background:var(--green);color:#fff;padding:13px 24px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none;display:inline-block}
-  .btn.secondary{background:#fff;color:var(--dark);border:1px solid var(--line)}
-  .hint{margin-top:14px;font-size:13px;color:var(--muted)}
-  section{max-width:1020px;margin:0 auto;padding:34px 20px}
-  h2{margin:0 0 18px;font-size:28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-  .card h3{margin:0 0 8px}
-  .price{font-size:28px;font-weight:800;color:var(--green)}
-  .badge{display:inline-block;background:#dcfce7;color:#166534;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
-  tr:last-child td{border-bottom:none}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-  .step b.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
-  footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fff}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>ФОРМА — фитнес-клуб в Кирове</title>
+  <meta name="description" content="Демо-сайт фитнес-клуба «ФОРМА». Направления тренировок, абонементы, расписание и запись на пробное занятие с AI-администратором.">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/Int-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/club.css">
+  <script src="/widget.js" data-tenant="fitdemo" data-api="" data-demo defer></script>
+  <script src="/assets/club.js" defer></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c1.4 6.8 2.2 7.6 9 9-6.8 1.4-7.6 2.2-9 9-1.4-6.8-2.2-7.6-9-9 6.8-1.4 7.6-2.2 9-9ZM19 1v6m-3-3h6"/></symbol>
+  </svg>
 
-<div class="topbar">
-  <span>ФОРМА · фитнес-клуб</span>
-  <span class="ai">AI-администратор на связи 24/7 ↓ справа внизу</span>
-</div>
-
-<header class="hero">
-  <h1>ФОРМА</h1>
-  <p class="lead">Абстрактный демо-клуб для показа MVP. Плашка AI-администратора отвечает по тарифам,
-    расписанию и услугам круглосуточно, записывает на пробное занятие и передаёт заявку администратору —
-    даже ночью и в выходные.</p>
-  <div class="cta-row">
-    <button class="btn" type="button" onclick="window.AIAdminAssistant && AIAdminAssistant.ask('Хочу записаться на пробное занятие')">Записаться на пробное</button>
-    <button class="btn secondary" type="button" onclick="window.AIAdminAssistant && AIAdminAssistant.ask('Сколько стоит абонемент на месяц?')">Спросить про цены</button>
+  <div class="cover" id="club">
+    <img class="hero-photo" src="/assets/ropes.webp" fetchpriority="high" alt="">
+    <header class="wrap">
+      <a class="brand" href="#club" aria-label="Форма, на главную"><img src="/assets/mark.svg" alt="">Форма</a>
+      <button class="mobile-chat" data-chat><svg><use href="#spark"/></svg> AI-чат</button>
+      <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      <nav id="nav" aria-label="Навигация по сайту">
+        <a href="#training">Направления</a>
+        <a href="#plans">Абонементы</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="address" href="#contacts"><svg><use href="#pin"/></svg>Киров, ул. Примерная, 1</a>
+    </header>
+    <main class="wrap hero">
+      <div class="eyebrow">Фитнес-клуб</div>
+      <h1>Буд<span>ь</span><br>в форме<b>.</b></h1>
+      <p>Тренажёрный зал, групповые и&nbsp;персональные тренировки. Первое занятие бесплатно.</p>
+      <div class="actions">
+        <button class="btn primary" data-trial>Записаться на пробное <svg><use href="#arrow"/></svg></button>
+        <a class="btn outline" href="#schedule"><svg><use href="#calendar"/></svg> Расписание</a>
+      </div>
+      <div class="hours"><svg><use href="#clock"/></svg>Пн–Пт 07:00–23:00 <span></span> Сб–Вс 09:00–21:00</div>
+    </main>
   </div>
-  <div class="hint">Нажмите — чат справа внизу откроется с готовым вопросом. Данные клуба вымышлены.</div>
-</header>
 
-<section>
-  <h2>Абонементы</h2>
-  <div class="grid">
-    <div class="card">
-      <span class="badge">Новым гостям</span>
-      <h3>Пробное занятие</h3>
-      <div class="price">0 ₽</div>
-      <p>Одно бесплатное посещение по предварительной записи. Спросите ассистента — он соберёт заявку.</p>
+  <section id="training" class="wrap block">
+    <h2>Направления</h2>
+    <div class="columns">
+      <button class="direction" data-detail="gym">
+        <img src="/assets/gym.webp" alt="">
+        <span>Тренажёрный зал</span>
+        <svg><use href="#arrow"/></svg>
+      </button>
+      <button class="direction" data-detail="group">
+        <img src="/assets/group.webp" alt="">
+        <span>Групповые занятия</span>
+        <svg><use href="#arrow"/></svg>
+      </button>
+      <button class="direction" data-detail="trainer">
+        <img src="/assets/trainer.webp" alt="">
+        <span>Персональные тренировки</span>
+        <svg><use href="#arrow"/></svg>
+      </button>
     </div>
-    <div class="card">
-      <h3>Разовое посещение</h3>
-      <div class="price">800 ₽</div>
-      <p>Тренажёрный зал на весь день, душевые и шкафчики.</p>
+  </section>
+
+  <dialog aria-labelledby="detail-title">
+    <button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <img alt="">
+    <div>
+      <h3 id="detail-title"></h3>
+      <p></p>
+      <button class="btn primary"><span></span><svg><use href="#arrow"/></svg></button>
     </div>
-    <div class="card">
-      <span class="badge">Популярный</span>
-      <h3>Базовый · 1 месяц</h3>
-      <div class="price">2 900 ₽</div>
-      <p>Тренажёрный зал без ограничений по дням месяца.</p>
+  </dialog>
+
+  <section id="plans" class="block">
+    <div class="wrap">
+      <div class="section-top">
+        <h2>Абонементы</h2>
+        <button class="text-btn" data-ask="Сколько стоит абонемент на месяц?"><svg><use href="#spark"/></svg> Спросить про цены</button>
+      </div>
+      <div class="columns">
+        <article class="plan">
+          <h3>Разовый</h3>
+          <p>Одно посещение</p>
+          <strong>800 ₽</strong>
+          <ul><li>Тренажёрный зал на весь день</li><li>Душевые и шкафчики</li></ul>
+          <button class="btn" data-ask="Что входит в разовое посещение тренажёрного зала за 800 ₽?">Уточнить условия</button>
+        </article>
+        <article class="plan popular">
+          <h3>Базовый</h3>
+          <div class="terms" role="group" aria-label="Срок базового абонемента">
+            <button data-price="2 900" aria-pressed="true">1 месяц</button>
+            <button data-price="7 900" aria-pressed="false">3 месяца</button>
+            <button data-price="24 900" aria-pressed="false">12 месяцев</button>
+          </div>
+          <strong id="price" aria-live="polite">2 900 ₽</strong>
+          <ul><li>Безлимитный доступ в зал</li><li>Душевые и шкафчики</li><li>Групповые за отдельную плату</li></ul>
+          <button class="btn" id="basic" data-ask="Что входит в абонемент «Базовый» на 1 месяц?">Уточнить условия</button>
+        </article>
+        <article class="plan">
+          <h3>Всё включено</h3>
+          <p>12 месяцев</p>
+          <strong>39 900 ₽</strong>
+          <ul><li>Зал и групповые занятия</li><li>Доступ в сауну</li><li>До 30 дней заморозки</li></ul>
+          <button class="btn" data-ask="Что входит в абонемент «Всё включено» на 12 месяцев?">Уточнить условия</button>
+        </article>
+      </div>
+      <div class="trial">
+        <div><h3>Первое занятие бесплатно</h3><p>Для новых гостей по предварительной записи</p></div>
+        <button class="btn primary" data-trial>Записаться на пробное <svg><use href="#arrow"/></svg></button>
+      </div>
     </div>
-    <div class="card">
-      <h3>Всё включено · 12 месяцев</h3>
-      <div class="price">39 900 ₽</div>
-      <p>Зал, групповые занятия и сауна. Заморозка — до 30 дней.</p>
+  </section>
+
+  <section class="wrap block" id="schedule">
+    <h2>Расписание</h2>
+    <div class="days" role="group" aria-label="День недели"></div>
+    <div id="classes" aria-live="polite"></div>
+    <p class="note">В праздничные дни расписание может меняться. Время занятия подтвердит администратор.</p>
+  </section>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div><a class="brand" href="#club"><img src="/assets/mark.svg" alt="">Форма</a><p>Киров, ул. Примерная, 1</p></div>
+        <div><h3>Часы работы</h3><p>Пн–Пт &nbsp; 07:00–23:00<br>Сб–Вс &nbsp; 09:00–21:00</p></div>
+        <div>
+          <h3>AI-администратор</h3>
+          <p>Круглосуточно отвечает на вопросы о клубе, принимает заявки на пробное занятие и помогает связаться с сотрудником.</p>
+          <button class="btn outline" data-chat><svg><use href="#spark"/></svg> Задать вопрос</button>
+        </div>
+      </div>
+      <div class="fineprint">
+        <span>Демо-сайт AI-администратора. Клуб, адрес, цены и расписание вымышлены.</span>
+        <a href="/privacy-demo">Политика обработки персональных данных</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<section>
-  <h2>Групповые занятия (пример недели)</h2>
-  <table>
-    <tr><th>День</th><th>Занятия</th></tr>
-    <tr><td>Понедельник</td><td>07:30 Утренняя энергия · 18:00 Силовой круг · 19:30 Растяжка</td></tr>
-    <tr><td>Вторник</td><td>07:30 Утренняя энергия · 18:30 Йога для начинающих</td></tr>
-    <tr><td>Среда</td><td>07:30 Утренняя энергия · 18:00 Силовой круг · 19:30 Растяжка</td></tr>
-    <tr><td>Четверг</td><td>12:00 Обеденный экспресс · 18:30 Йога для начинающих</td></tr>
-    <tr><td>Пятница</td><td>07:30 Утренняя энергия · 18:00 Функциональный тренинг</td></tr>
-    <tr><td>Суббота</td><td>11:00 Групповое занятие · 12:30 Растяжка</td></tr>
-  </table>
-  <p style="color:#64748b;font-size:14px">Демо-расписание: в праздничные дни может меняться, актуальное уточняет администратор.</p>
-</section>
-
-<section>
-  <h2>Как работает AI-администратор</h2>
-  <div class="steps">
-    <div class="step"><b class="num">1</b><h3>Отвечает сразу</h3><p>По базе знаний клуба: тарифы, услуги, адрес, часы и правила. Не знает — не выдумывает, а зовёт человека.</p></div>
-    <div class="step"><b class="num">2</b><h3>Ведёт на пробное</h3><p>Собирает имя и телефон с согласия на обработку данных и создаёт заявку.</p></div>
-    <div class="step"><b class="num">3</b><h3>Передаёт клубу</h3><p>Заявка и резюме диалога уходят менеджеру. В перспективе — в CRM клуба по API.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Контакты</h2>
-  <div class="card">
-    <p><strong>Адрес (демо):</strong> г. Абстрактный, ул. Примерная, 1<br>
-    <strong>Часы работы:</strong> Пн–Пт 07:00–23:00 · Сб–Вс 09:00–21:00</p>
-    <p style="color:#64748b">Все названия, цены и расписание на этой странице вымышлены и нужны только для демонстрации продукта.</p>
-  </div>
-</section>
-
-<footer>
-  Демо-стенд MVP AI-администратора для фитнес-клубов · Цены и условия — абстрактные ·
-  <a href="/privacy-demo">Политика обработки персональных данных (демо)</a>
-</footer>
-
-<!-- ===== AI-администратор на ЭТОМ сайте: тот же домен, data-api пустой =====
-     На чужом сайте клуба подключение такое же, но data-api="https://ВАШ-API-ДОМЕН" -->
-<script src="/widget.js" data-tenant="fitdemo" data-api="" async></script>
+  </footer>
 </body>
 </html>
